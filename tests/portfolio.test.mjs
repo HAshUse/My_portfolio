@@ -49,11 +49,13 @@ test('getPublicPortfolio: strips hidden sections, categories, skills, projects, 
   const input = structuredClone(DEFAULT_PORTFOLIO);
   input.hiddenSections = { skills: true };
   input.profile.stats[0].hidden = true;
+  input.profile.resumeUrl = '/api/uploads/resume-123.pdf';
   input.projects[0].hidden = true;
   input.timeline[0].hidden = true;
 
   const pub = getPublicPortfolio(input);
   assert.equal(pub.hiddenSections.skills, true);
+  assert.equal(pub.profile.resumeUrl, '/api/uploads/resume-123.pdf');
   assert.equal(pub.profile.stats.length, DEFAULT_PORTFOLIO.profile.stats.length - 1);
   assert.equal(pub.projects.some((p) => p.slug === DEFAULT_PORTFOLIO.projects[0].slug), false);
   assert.equal(pub.timeline.some((t) => t.id === DEFAULT_PORTFOLIO.timeline[0].id), false);

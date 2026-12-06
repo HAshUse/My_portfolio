@@ -3,11 +3,21 @@ import path from 'path';
 import { NextResponse } from 'next/server';
 import { getPortfolio, getPublicPortfolio, sanitizePortfolio, savePortfolio } from '@/lib/portfolio';
 import { isAdminRequest, verifyPassword } from '@/lib/auth';
+import { getDb } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
 async function removeReplacedUpload(oldUrl, newUrl) {
-  if (!oldUrl || oldUrl === newUrl || !oldUrl.startsWith('/uploads/')) return;
+  if (!oldUrl || oldUrl === newUrl) return;
+  if (oldUrl.startsWith('/api/uploads/')) {
+    const db = await getDb();
+    if (db) {
+      const filename = oldUrl.slice('/api/uploads/'.length);
+      await db.collection('uploads').deleteOne({ _id: filename }).catch(() => {});
+    }
+    return;
+  }
+  if (!oldUrl.startsWith('/uploads/')) return;
   const target = path.join(process.cwd(), 'public', oldUrl.slice(1));
   await fs.unlink(target).catch(() => {});
 }
