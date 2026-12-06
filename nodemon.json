@@ -1,0 +1,6 @@
+{
+  "watch": [".env.local", "next.config.mjs", "tailwind.config.js"],
+  "ignore": [".next", "node_modules", "data/portfolio.json"],
+  "ext": "js,mjs,json,local",
+  "exec": "npx next dev"
+}

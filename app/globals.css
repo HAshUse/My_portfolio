@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS custom properties for smooth theme transitions ─── */
+:root {
+  --transition-theme: background-color 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-gray-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100;
+  transition: var(--transition-theme);
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* ─── Focus ring for keyboard navigation ─── */
+:focus-visible {
+  @apply outline-none ring-2 ring-indigo-500 ring-offset-2 ring-offset-white dark:ring-offset-slate-900;
+}
+
+/* ─── Custom scrollbar (webkit) ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-slate-800;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-indigo-400 dark:bg-indigo-600;
+}
+
+/* ─── Utility: section padding ─── */
+@layer utilities {
+  .section-padding {
+    @apply px-4 py-20 sm:px-6 lg:px-8;
+  }
+  .container-max {
+    @apply mx-auto max-w-6xl;
+  }
+}
